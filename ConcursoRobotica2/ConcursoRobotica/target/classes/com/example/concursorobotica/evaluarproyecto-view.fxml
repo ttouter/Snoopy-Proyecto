@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="1024" prefHeight="768"
+            style="-fx-background: transparent;"
+            xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.concursorobotica.EvaluarProyectoController">
+    <content>
+        <VBox spacing="0" style="-fx-background-color: #ffffff;">
+
+            <HBox style="-fx-background-color: #f8f9fa; -fx-border-color: #e9ecef; -fx-border-width: 0 0 1 0; -fx-padding: 20;"
+                  alignment="CENTER_LEFT">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text=" " style="-fx-font-size: 24;" />
+                    <VBox spacing="3">
+                        <Label text="EVALUAR PROYECTO - " fx:id="categoriaTitleLabel" style="-fx-text-fill: #2c3e50; -fx-font-size: 22; -fx-font-weight: bold;" />
+                        <Label fx:id="proyectoTitleLabel" text="Sistema de evaluación con rúbricas VEX" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14;" />
+                    </VBox>
+                </HBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="Cambiar Categoría" onAction="#handleCambiarCategoria"
+                        style="-fx-background-color: transparent; -fx-text-fill: #5289CB; -fx-font-size: 14; -fx-underline: true; -fx-font-weight: bold; -fx-cursor: hand;" />
+            </HBox>
+
+            <VBox spacing="30" style="-fx-padding: 40;" VBox.vgrow="ALWAYS">
+
+                <HBox spacing="30" alignment="CENTER_LEFT" style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-padding: 25;">
+                    <VBox spacing="10">
+                        <Label text=" PROYECTO A EVALUAR:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 15;" />
+                        <ComboBox fx:id="proyectosComboBox" promptText="Selecciona un proyecto"
+                                  style="-fx-background-radius: 8; -fx-pref-width: 450; -fx-font-size: 14; -fx-padding: 5;" />
+                    </VBox>
+                    <VBox spacing="10">
+                        <Label text=" CATEGORÍA:" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13;" />
+                        <Label fx:id="categoriaActualLabel" text="-" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 15; -fx-background-color: #e8f4f8; -fx-background-radius: 5; -fx-padding: 8 15;" />
+                    </VBox>
+                </HBox>
+
+                <VBox style="-fx-background-color: #e8f4f8; -fx-background-radius: 12; -fx-padding: 30;"
+                      spacing="20" visible="false" fx:id="proyectoInfoBox">
+                    <HBox spacing="30" alignment="CENTER_LEFT">
+                        <VBox spacing="15" HBox.hgrow="ALWAYS">
+                            <Label fx:id="nombreProyectoLabel" text="Nombre del Proyecto" style="-fx-text-fill: #2c3e50; -fx-font-size: 24; -fx-font-weight: bold;" />
+                            <Label fx:id="descripcionLabel" text="Institución..." style="-fx-text-fill: #5a6268; -fx-font-size: 15; -fx-wrap-text: true;" />
+
+                            <HBox spacing="50">
+                                <VBox spacing="5">
+                                    <Label text="👥 Equipo:" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13;" />
+                                    <Label fx:id="equipoDetalleLabel" text="-" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 15;" />
+                                </VBox>
+                                <VBox spacing="5">
+                                    <Label text=" Coach:" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13;" />
+                                    <Label fx:id="coachLabel" text="-" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 15;" />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox style="-fx-background-color: #ffffff; -fx-border-color: #e9ecef; -fx-border-width: 1; -fx-border-radius: 12; -fx-padding: 35;"
+                      spacing="35" visible="false" fx:id="formularioEvaluacionBox">
+                    <Label text=" SISTEMA DE EVALUACIÓN VEX ROBOTICS" style="-fx-text-fill: #2c3e50; -fx-font-size: 22; -fx-font-weight: bold;" />
+
+                    <HBox style="-fx-background-color: #fff3cd; -fx-background-radius: 8; -fx-padding: 15;"
+                          spacing="15" alignment="CENTER_LEFT">
+                        <Label text=" " style="-fx-font-size: 20;" />
+                        <VBox spacing="5">
+                            <Label text="INSTRUCCIONES DE EVALUACIÓN" style="-fx-text-fill: #856404; -fx-font-weight: bold; -fx-font-size: 13;" />
+                            <Label text="Marca la casilla si el proyecto CUMPLE con el criterio. De lo contrario, déjala vacía."
+                                   style="-fx-text-fill: #856404; -fx-font-size: 12;" />
+                        </VBox>
+                    </HBox>
+
+                    <VBox style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-padding: 30;"
+                          spacing="25">
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="🎨" style="-fx-font-size: 24;" />
+                            <Label text="DISEÑO" style="-fx-text-fill: #2c3e50; -fx-font-size: 20; -fx-font-weight: bold;" />
+                        </HBox>
+
+                        <VBox spacing="15">
+                            <Label text="Bitácora:" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 16;" />
+                            <GridPane hgap="25" vgap="15" style="-fx-padding: 0 0 0 20;">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
+                                </columnConstraints>
+                                <CheckBox fx:id="checkRegistroFechas" text="Registro de Fechas" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkJustificacionCambios" text="Justificación de cambios" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkDiagramasImagenes" text="Diagramas e Imágenes" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkOrtografiaRedaccion" text="Ortografía y Redacción" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkPresentacion" text="Presentación General" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            </GridPane>
+                        </VBox>
+
+                        <VBox spacing="15">
+                            <Label text=" Medio Digital:" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 16;" />
+                            <GridPane hgap="25" vgap="15" style="-fx-padding: 0 0 0 20;">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
+                                </columnConstraints>
+                                <CheckBox fx:id="checkVideoAnimacion" text="Video y Animación" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkDisenoInventor" text="Diseño en Inventor" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkAnalisisElementos" text="Análisis de elementos" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkEnsamblePrototipo" text="Ensamble del prototipo" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkModeloAcorde" text="Modelo acorde con robot" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <CheckBox fx:id="checkSimulacionCalculos" text="Simulación con cálculos" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                <CheckBox fx:id="checkRestriccionesMovimientos" text="Restricciones de movimiento" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            </GridPane>
+                        </VBox>
+                    </VBox>
+
+                    <VBox style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-padding: 30;"
+                          spacing="25">
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text=" " style="-fx-font-size: 24;" />
+                            <Label text="PROGRAMACIÓN" style="-fx-text-fill: #2c3e50; -fx-font-size: 20; -fx-font-weight: bold;" />
+                        </HBox>
+
+                        <VBox spacing="15">
+                            <Label text=" Inspección y Código:" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 16;" />
+                            <GridPane hgap="25" vgap="15" style="-fx-padding: 0 0 0 20;">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
+                                </columnConstraints>
+                                <CheckBox fx:id="checkSoftwareRobotC" text="Software RobotC / VEXcode" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkUsoFunciones" text="Uso de Funciones" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkComplejidad" text="Complejidad del Programa" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkJustificacionSecuencias" text="Justif. de Secuencias" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkConocimientoEstructuras" text="Conocimiento Estructuras" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <CheckBox fx:id="checkDocAutonomo" text="Doc. Código (Autónomo)" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                <CheckBox fx:id="checkVinculoAutonomo" text="Vínculo Acciones (Autónomo)" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                <CheckBox fx:id="checkSensoresProg" text="Depuración de Sensores" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                <CheckBox fx:id="checkDocDriver" text="Doc. Código (Driver)" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                            </GridPane>
+                        </VBox>
+
+                        <VBox spacing="15">
+                            <Label text="Demostración:" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 16;" />
+                            <GridPane hgap="25" vgap="15" style="-fx-padding: 0 0 0 20;">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
+                                </columnConstraints>
+                                <CheckBox fx:id="checkDemostracion" text="Demostración (15s sin fallos)" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkCumpleObjetivo" text="Cumple Objetivo (Driver)" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkExplicacionRutina" text="Explicación Rutina Autónoma" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            </GridPane>
+                        </VBox>
+                    </VBox>
+
+                    <VBox style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-padding: 30;"
+                          spacing="25">
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text=" " style="-fx-font-size: 24;" />
+                            <Label text="CONSTRUCCIÓN" style="-fx-text-fill: #2c3e50; -fx-font-size: 20; -fx-font-weight: bold;" />
+                        </HBox>
+
+                        <VBox spacing="15">
+                            <Label text=" Estructura y Componentes:" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 16;" />
+                            <GridPane hgap="25" vgap="15" style="-fx-padding: 0 0 0 20;">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
+                                </columnConstraints>
+                                <CheckBox fx:id="checkPrototipoEstetico" text="Prototipo Estético" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkEstructurasEstables" text="Estructuras Estables" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkComponentesVex" text="Componentes 100% VEX" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkProcesador" text="Uso Procesador Correcto" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkCentroGravedad" text="Centro de Gravedad" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            </GridPane>
+                        </VBox>
+
+                        <VBox spacing="15">
+                            <Label text=" Sistemas Mecánicos y Control:" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 16;" />
+                            <GridPane hgap="25" vgap="15" style="-fx-padding: 0 0 0 20;">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
+                                </columnConstraints>
+                                <CheckBox fx:id="checkSistemasTransmision" text="Sistemas de Transmisión" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkUsoSensoresConst" text="Uso de Sensores (Físico)" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <CheckBox fx:id="checkSistemaNeumatico" text="Sistema Neumático" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkVinculoJoystick" text="Vínculo Joystick-Robot" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <CheckBox fx:id="checkHabilidadJoystick" text="Habilidad con Joystick" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <CheckBox fx:id="checkConocimientoAlcance" text="Conocimiento Alcance" style="-fx-text-fill: #2c3e50; -fx-font-size: 14;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            </GridPane>
+                        </VBox>
+                    </VBox>
+
+                    <HBox spacing="30" alignment="CENTER_RIGHT" style="-fx-background-color: #e8f4f8; -fx-background-radius: 10; -fx-padding: 30;">
+                        <VBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="RESULTADO DE EVALUACIÓN" style="-fx-text-fill: #2c3e50; -fx-font-size: 16; -fx-font-weight: bold;" />
+                            <HBox spacing="20" alignment="CENTER_LEFT">
+                                <VBox alignment="CENTER">
+                                    <Label fx:id="puntuacionCalculadaLabel" text="0" style="-fx-text-fill: #5289CB; -fx-font-size: 48; -fx-font-weight: bold;" />
+                                    <Label text="/10 Puntos" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14;" />
+                                </VBox>
+                                <VBox alignment="CENTER_LEFT">
+                                    <Label fx:id="nivelLabel" text="DEFICIENTE" style="-fx-text-fill: #dc3545; -fx-font-size: 20; -fx-font-weight: bold;" />
+                                    <Label text="Nivel de desempeño" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13;" />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+                        <VBox spacing="15">
+                            <Button fx:id="btnGuardar" text="GUARDAR EVALUACIÓN" onAction="#handleGuardarEvaluacion"
+                                    style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 15 30; -fx-font-size: 15; -fx-cursor: hand;" />
+                            <Button text="➡SIGUIENTE PROYECTO" onAction="#handleSiguienteProyecto"
+                                    style="-fx-background-color: #5289CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 15 25; -fx-font-size: 13; -fx-cursor: hand;" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="20" visible="true" fx:id="sinProyectoBox" style="-fx-padding: 80;">
+                    <Label text=" " style="-fx-font-size: 80;" />
+                    <Label text="SELECCIONA UN PROYECTO PARA COMENZAR" style="-fx-text-fill: #2c3e50; -fx-font-size: 24; -fx-font-weight: bold;" />
+                    <Label text="Elige un proyecto de la lista desplegable para iniciar la evaluación" style="-fx-text-fill: #7f8c8d; -fx-font-size: 16;" />
+                </VBox>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

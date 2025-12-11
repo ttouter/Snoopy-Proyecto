@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<!-- Ventana 1024x768 con fitToHeight -->
+<ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="1024" prefHeight="768"
+            style="-fx-background: transparent; -fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.concursorobotica.CambiarPasswordController">
+
+    <content>
+        <VBox alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom right, #52C5CB, #5852CB);">
+
+            <VBox alignment="CENTER" spacing="25.0"
+                  style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 20, 0, 0, 5);"
+                  maxWidth="600">
+                <padding>
+                    <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+                </padding>
+
+                <children>
+                    <!-- Título y icono -->
+                    <VBox alignment="CENTER" spacing="15.0">
+                        <Label text="🔐" style="-fx-font-size: 60;" />
+                        <Label text="Cambiar Contraseña" style="-fx-text-fill: #5852CB; -fx-font-size: 28; -fx-font-weight: bold;" />
+                        <Label text="Ingresa tu nueva contraseña para actualizar tu seguridad" style="-fx-text-fill: #666; -fx-font-size: 14;" />
+                    </VBox>
+
+                    <!-- Formulario de cambio de contraseña -->
+                    <VBox alignment="CENTER_LEFT" spacing="20.0" maxWidth="500">
+                        <!-- Contraseña actual -->
+                        <VBox spacing="8.0">
+                            <Label text="Contraseña Actual" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 14;" />
+                            <PasswordField fx:id="currentPasswordField" maxWidth="Infinity"
+                                           promptText="Ingresa tu contraseña actual"
+                                           style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #52C5CB; -fx-border-width: 1.5; -fx-padding: 12; -fx-font-size: 14;" />
+                        </VBox>
+
+                        <!-- Nueva contraseña -->
+                        <VBox spacing="8.0">
+                            <Label text="Nueva Contraseña" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 14;" />
+                            <PasswordField fx:id="newPasswordField" maxWidth="Infinity"
+                                           promptText="Ingresa tu nueva contraseña"
+                                           style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #52C5CB; -fx-border-width: 1.5; -fx-padding: 12; -fx-font-size: 14;" />
+                        </VBox>
+
+                        <!-- Confirmar nueva contraseña -->
+                        <VBox spacing="8.0">
+                            <Label text="Confirmar Nueva Contraseña" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 14;" />
+                            <PasswordField fx:id="confirmPasswordField" maxWidth="Infinity"
+                                           promptText="Confirma tu nueva contraseña"
+                                           style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #52C5CB; -fx-border-width: 1.5; -fx-padding: 12; -fx-font-size: 14;" />
+                        </VBox>
+
+                        <!-- Indicadores de fortaleza de contraseña -->
+                        <VBox spacing="5.0" visible="false" fx:id="passwordStrengthBox">
+                            <Label text="Fortaleza de la contraseña:" style="-fx-text-fill: #666; -fx-font-size: 12;" />
+                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                <Label fx:id="strengthLabel" text="Débil" style="-fx-text-fill: #FF4444; -fx-font-size: 12; -fx-font-weight: bold;" />
+                                <ProgressBar fx:id="strengthProgress" prefWidth="300.0" progress="0.3"
+                                             style="-fx-accent: #FF4444;" />
+                            </HBox>
+                            <Label text="La contraseña debe tener al menos 8 caracteres, incluir mayúsculas, minúsculas y números."
+                                   style="-fx-text-fill: #999; -fx-font-size: 11; -fx-wrap-text: true;" />
+                        </VBox>
+
+                        <!-- Botones -->
+                        <HBox spacing="20.0" alignment="CENTER">
+                            <Button mnemonicParsing="false" onAction="#handleCancelar"
+                                    text="Cancelar"
+                                    style="-fx-background-color: transparent; -fx-text-fill: #5289CB; -fx-border-color: #5289CB; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 25; -fx-font-weight: bold; -fx-cursor: hand;" />
+                            <Button mnemonicParsing="false" onAction="#handleCambiarPassword"
+                                    text="Cambiar Contraseña"
+                                    style="-fx-background-color: linear-gradient(to right, #5289CB, #5852CB); -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 12 30; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- Mensajes informativos -->
+                    <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-padding: 15;" visible="false" fx:id="infoBox">
+                        <children>
+                            <Label text="💡 Recomendaciones de seguridad:" style="-fx-text-fill: #5852CB; -fx-font-weight: bold; -fx-font-size: 12;" />
+                            <VBox spacing="3.0">
+                                <HBox spacing="5.0">
+                                    <Label text="•" style="-fx-text-fill: #52C5CB; -fx-font-weight: bold;" />
+                                    <Label text="Usa una contraseña que no hayas usado antes" style="-fx-text-fill: #666; -fx-font-size: 11;" />
+                                </HBox>
+                                <HBox spacing="5.0">
+                                    <Label text="•" style="-fx-text-fill: #52C5CB; -fx-font-weight: bold;" />
+                                    <Label text="Evita información personal fácil de adivinar" style="-fx-text-fill: #666; -fx-font-size: 11;" />
+                                </HBox>
+                                <HBox spacing="5.0">
+                                    <Label text="•" style="-fx-text-fill: #52C5CB; -fx-font-weight: bold;" />
+                                    <Label text="Considera usar una combinación de letras, números y símbolos" style="-fx-text-fill: #666; -fx-font-size: 11;" />
+                                </HBox>
+                            </VBox>
+                        </children>
+                    </VBox>
+                </children>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.concursorobotica.RegisterController"
+            style="-fx-background: transparent; -fx-background-color: transparent;"
+            fitToWidth="true" fitToHeight="true" prefWidth="1024" prefHeight="768"
+            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+
+    <content>
+        <VBox alignment="TOP_CENTER" style="-fx-background-color: linear-gradient(to bottom, #52C5CB, #5852CB);">
+
+            <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40 0 30 0;">
+                <Text text="CONCURSO DE ROBÓTICA"
+                      style="-fx-fill: white; -fx-font-size: 32; -fx-font-weight: bold;
+-fx-font-family: 'Segoe UI';"/>
+                <Text text="Registro de Participante"
+                      style="-fx-fill: rgba(255,255,255,0.9); -fx-font-size: 18; -fx-font-family: 'Segoe UI';"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="0">
+                <Rectangle width="700" height="20" arcWidth="20" arcHeight="20"
+                           fill="white" stroke="white" strokeType="INSIDE"/>
+
+                <VBox alignment="CENTER" spacing="25"
+
+                      style="-fx-background-color: white;
+-fx-padding: 40 60 40 60;"
+                      minWidth="700" maxWidth="700">
+
+                    <VBox alignment="CENTER_LEFT" spacing="5">
+                        <Label text="Información del Participante"
+
+                               style="-fx-text-fill: #2d3748; -fx-font-size: 22; -fx-font-weight: bold;
+-fx-font-family: 'Segoe UI';"/>
+                        <Label text="Complete todos los campos para registrar su participación"
+                               style="-fx-text-fill: #718096;
+-fx-font-size: 14; -fx-font-family: 'Segoe UI';"/>
+                    </VBox>
+
+                    <GridPane hgap="20" vgap="20">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Nombres *" GridPane.columnIndex="0" GridPane.rowIndex="0"
+
+                               style="-fx-text-fill: #4a5568;
+-fx-font-weight: bold;"/>
+                        <TextField fx:id="nombresField" promptText="Ingrese sus nombres"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="1"
+
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 6;
+                                          -fx-border-width: 1.5; -fx-padding: 12;"/>
+
+                        <Label text="Apellidos *" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                               style="-fx-text-fill: #4a5568;
+-fx-font-weight: bold;"/>
+                        <TextField fx:id="apellidosField" promptText="Ingrese sus apellidos"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="1"
+
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 6;
+                                          -fx-border-width: 1.5; -fx-padding: 12;"/>
+
+                        <Label text="Escuela de Procedencia *"
+                               GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2"
+                               style="-fx-text-fill: #4a5568; -fx-font-weight: bold;"/>
+                        <TextField fx:id="escuelaProcField" promptText="Nombre de su escuela (Ej. Prepa 10, ITCM)"
+                                   GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 6;
+                                          -fx-border-width: 1.5; -fx-padding: 12;"/>
+
+                        <Label text="Correo Electrónico *" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4"
+                               style="-fx-text-fill: #4a5568;
+-fx-font-weight: bold;"/>
+                        <TextField fx:id="emailField" promptText="ejemplo@dominio.com"
+                                   GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="5"
+                                   style="-fx-background-color:
+#f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 6;
+                                          -fx-border-width: 1.5; -fx-padding: 12;"/>
+
+                        <Label text="Contraseña *" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="6"
+                               style="-fx-text-fill: #4a5568;
+-fx-font-weight: bold;"/>
+
+                        <HBox GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="7"
+                              spacing="10" alignment="CENTER_LEFT">
+                            <PasswordField fx:id="passwordField" promptText="••••••••" prefWidth="450" HBox.hgrow="ALWAYS"
+
+                                           style="-fx-background-color: #f8fafc;
+-fx-border-color: #e2e8f0; -fx-border-radius: 6;
+                                                  -fx-border-width: 1.5; -fx-padding: 12;"/>
+                            <TextField fx:id="passwordVisibleField" promptText="••••••••" prefWidth="450" HBox.hgrow="ALWAYS"
+                                       visible="false" managed="false"
+
+                                       style="-fx-background-color: #f8fafc;
+-fx-border-color: #e2e8f0; -fx-border-radius: 6;
+                                              -fx-border-width: 1.5; -fx-padding: 12;"/>
+                            <Button fx:id="togglePasswordBtn" text="MOSTRAR" minWidth="100"
+                                    onAction="#togglePasswordVisibility"
+
+                                    style="-fx-background-color: linear-gradient(to right, #52C5CB, #5852CB);
+                                           -fx-text-fill: white; -fx-font-weight: bold;
+-fx-background-radius: 6; -fx-cursor: hand;"/>
+                        </HBox>
+
+                        <Label text="Tipo de Usuario" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="8"
+                               style="-fx-text-fill: #4a5568;
+-fx-font-weight: bold;"/>
+                        <TextField fx:id="tipoUsuarioField" text="COACH" editable="false"
+                                   GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="9"
+
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 6;
+                                          -fx-border-width: 1.5; -fx-padding: 12;"/>
+                    </GridPane>
+
+                    <VBox spacing="10" prefWidth="580">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+
+                            <Label text="Nivel de seguridad de la contraseña:"
+                                   style="-fx-text-fill: #4a5568;
+-fx-font-size: 13;"/>
+                            <Label fx:id="strengthLabel" text="Muy débil"
+                                   style="-fx-text-fill: #e53e3e;
+-fx-font-size: 13; -fx-font-weight: bold;"/>
+                        </HBox>
+                        <ProgressBar fx:id="strengthProgress" prefWidth="580" progress="0"
+                                     style="-fx-accent: #e53e3e;
+-fx-pref-height: 8; -fx-background-radius: 4;"/>
+                    </VBox>
+
+                    <VBox spacing="10" prefWidth="580">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <CheckBox
+                                    fx:id="termsCheckbox"/>
+                            <Label text="Acepto los términos y condiciones del concurso"
+                                   style="-fx-text-fill: #4a5568;
+-fx-font-size: 14;"/>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="5">
+                            <Label text="Puede consultar los "
+
+                                   style="-fx-text-fill: #718096;
+-fx-font-size: 12;"/>
+                            <Button text="términos y condiciones" onAction="#mostrarTerminos"
+                                    style="-fx-background-color: transparent;
+-fx-text-fill: #5852CB; -fx-font-size: 12;
+                                           -fx-underline: true; -fx-cursor: hand;"/>
+                            <Label text=" completos"
+                                   style="-fx-text-fill: #718096;
+-fx-font-size: 12;"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="20" prefWidth="580">
+                        <Button text="REGISTRAR PARTICIPANTE" onAction="#registrarUsuario"
+
+                                style="-fx-background-color: linear-gradient(to right, #52C5CB, #5852CB);
+-fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold;
+                                       -fx-background-radius: 6; -fx-padding: 15;
+-fx-cursor: hand;"/>
+
+                        <HBox alignment="CENTER" spacing="5">
+                            <Label text="¿Ya tiene una cuenta registrada?"
+                                   style="-fx-text-fill: #718096;"/>
+
+                            <Button text="Iniciar Sesión" onAction="#irALogin"
+                                    style="-fx-background-color: transparent;
+-fx-text-fill: #5852CB;
+                                           -fx-font-weight: bold; -fx-underline: true; -fx-font-size: 14; -fx-cursor: hand;"/>
+                        </HBox>
+                    </VBox>
+
+                    <Separator prefWidth="580" style="-fx-padding: 20 0;"/>
+
+                    <VBox alignment="CENTER" spacing="5">
+
+                        <Label text="CONCURSO NACIONAL DE ROBÓTICA 2025"
+                               style="-fx-text-fill: #4a5568;
+-fx-font-size: 14; -fx-font-weight: bold;"/>
+                        <Label text="Para consultas técnicas: soporte@concursorobotica.edu"
+                               style="-fx-text-fill: #718096;
+-fx-font-size: 12;"/>
+                        <Label text="Teléfono: +52 55 1234 5678 |
+Horario: Lunes a Viernes 9:00 - 18:00"
+                               style="-fx-text-fill: #718096;
+-fx-font-size: 12;"/>
+                    </VBox>
+                </VBox>
+
+                <Rectangle width="700" height="20" arcWidth="20" arcHeight="20"
+
+                           fill="white" stroke="white" strokeType="INSIDE"/>
+            </VBox>
+
+            <VBox style="-fx-padding: 40;"/>
+        </VBox>
+    </content>
+</ScrollPane>

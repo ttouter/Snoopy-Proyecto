@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="0" style="-fx-background-color: #ffffff;"
+      prefWidth="1024" prefHeight="768"
+      xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.concursorobotica.ReportesController">
+
+    <!-- Header -->
+    <HBox style="-fx-background-color: #f8f9fa; -fx-border-color: #e9ecef; -fx-border-width: 0 0 1 0; -fx-padding: 20;"
+          alignment="CENTER_LEFT">
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label style="-fx-font-size: 24;" />
+            <VBox spacing="3">
+                <Label text="REPORTES DEL SISTEMA"
+                       style="-fx-text-fill: #2c3e50; -fx-font-size: 22; -fx-font-weight: bold;" />
+                <Label text="Consulte diferentes tipos de reportes"
+                       style="-fx-text-fill: #7f8c8d; -fx-font-size: 14;" />
+            </VBox>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="← Volver" onAction="#handleVolverAlDashboard"
+                style="-fx-background-color: transparent; -fx-text-fill: #5289CB; -fx-font-size: 14; -fx-underline: true; -fx-cursor: hand;" />
+    </HBox>
+
+    <!-- Controles superiores -->
+    <HBox spacing="20" style="-fx-padding: 25; -fx-background-color: #f8f9fa;" alignment="CENTER_LEFT">
+        <Button text=" Actualizar Todo" onAction="#handleActualizar"
+                style="-fx-background-color: #52C5CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 10 20; -fx-cursor: hand;" />
+
+        <Button text=" Exportar PDF" onAction="#handleExportarPDF"
+                style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 10 20; -fx-cursor: hand;" />
+
+        <Button text=" Limpiar Filtros" onAction="#handleLimpiarFiltros"
+                style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 10 20; -fx-cursor: hand;" />
+    </HBox>
+
+    <!-- TabPane para diferentes reportes -->
+    <TabPane fx:id="tabPane" style="-fx-padding: 25; -fx-background-color: white;"
+             VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+
+        <!-- ========== TAB 1: TOP 3 EQUIPOS ========== -->
+        <Tab text=" Top 3" style="-fx-font-size: 14; -fx-font-weight: bold;">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Filtrar por Evento:" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+                    <ComboBox fx:id="comboEventoTab1" prefWidth="300"
+                              onAction="#handleActualizar" />
+                </HBox>
+
+                <TableView fx:id="tablaTopTres" VBox.vgrow="ALWAYS" style="-fx-font-size: 13;">
+                    <columns>
+                        <TableColumn fx:id="colPos" text="Pos" prefWidth="50" />
+                        <TableColumn fx:id="colEvento" text="Evento" prefWidth="180" />
+                        <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="120" />
+                        <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="150" />
+                        <TableColumn fx:id="colProyecto" text="Proyecto" prefWidth="180" />
+                        <TableColumn fx:id="colPuntuacion" text="Puntuación" prefWidth="90" />
+                        <TableColumn fx:id="colCoach" text="Coach" prefWidth="150" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+
+                <Label text="* Muestra los primeros 3 lugares por categoría y evento"
+                       style="-fx-text-fill: #7f8c8d; -fx-font-size: 12; -fx-font-style: italic;" />
+            </VBox>
+        </Tab>
+
+        <!-- ========== TAB 2: EQUIPOS POR CATEGORÍA ========== -->
+        <Tab text=" Equipos" style="-fx-font-size: 14; -fx-font-weight: bold;">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <HBox spacing="25" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Evento:" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="comboEventoTab2" prefWidth="300"
+                                  onAction="#handleActualizar" />
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Categoría:" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="comboCategoriaTab2" prefWidth="250"
+                                  onAction="#handleActualizar" />
+                    </VBox>
+                </HBox>
+
+                <TableView fx:id="tablaEquiposCategoria" VBox.vgrow="ALWAYS" style="-fx-font-size: 13;">
+                    <columns>
+                        <TableColumn fx:id="colCatCategoria" text="Categoría" prefWidth="120" />
+                        <TableColumn fx:id="colCatEvento" text="Evento" prefWidth="180" />
+                        <TableColumn fx:id="colCatEquipo" text="Equipo" prefWidth="150" />
+                        <TableColumn fx:id="colCatProyecto" text="Proyecto" prefWidth="180" />
+                        <TableColumn fx:id="colCatEstado" text="Estado" prefWidth="100" />
+                        <TableColumn fx:id="colCatCoach" text="Coach" prefWidth="150" />
+                        <TableColumn fx:id="colCatIntegrantes" text="Integrantes" prefWidth="80" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+
+                <Label text="* Muestra todos los equipos con sus integrantes"
+                       style="-fx-text-fill: #7f8c8d; -fx-font-size: 12; -fx-font-style: italic;" />
+            </VBox>
+        </Tab>
+
+        <!-- ========== TAB 3: ESTADÍSTICAS ========== -->
+        <Tab text=" Estadísticas" style="-fx-font-size: 14; -fx-font-weight: bold;">
+            <VBox spacing="25" style="-fx-padding: 20;">
+                <!-- Resumen Estadístico -->
+                <HBox spacing="25" alignment="CENTER">
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: #e8f4f8; -fx-background-radius: 10; -fx-padding: 25; -fx-pref-width: 220;"
+                          spacing="10">
+                        <Label fx:id="totalEquiposLabel" text="0"
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 32; -fx-font-weight: bold;" />
+                        <Label text="Total Equipos"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 14;" />
+                    </VBox>
+
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: #e8f4f8; -fx-background-radius: 10; -fx-padding: 25; -fx-pref-width: 220;"
+                          spacing="10">
+                        <Label fx:id="totalParticipantesLabel" text="0"
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 32; -fx-font-weight: bold;" />
+                        <Label text="Total Participantes"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 14;" />
+                    </VBox>
+
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: #e8f4f8; -fx-background-radius: 10; -fx-padding: 25; -fx-pref-width: 220;"
+                          spacing="10">
+                        <Label fx:id="equiposEvaluadosLabel" text="0"
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 32; -fx-font-weight: bold;" />
+                        <Label text="Equipos Evaluados"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 14;" />
+                    </VBox>
+
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: #e8f4f8; -fx-background-radius: 10; -fx-padding: 25; -fx-pref-width: 220;"
+                          spacing="10">
+                        <Label fx:id="eventosActivosLabel" text="0"
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 32; -fx-font-weight: bold;" />
+                        <Label text="Eventos Activos"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 14;" />
+                    </VBox>
+                </HBox>
+
+                <!-- Tabla detallada -->
+                <TableView fx:id="tablaEstadisticas" VBox.vgrow="ALWAYS" style="-fx-font-size: 13;">
+                    <columns>
+                        <TableColumn fx:id="colEstEvento" text="Evento" prefWidth="200" />
+                        <TableColumn fx:id="colEstLugar" text="Lugar" prefWidth="150" />
+                        <TableColumn fx:id="colEstFecha" text="Fecha" prefWidth="120" />
+                        <TableColumn fx:id="colEstEquipos" text="Equipos" prefWidth="80" />
+                        <TableColumn fx:id="colEstParticipantes" text="Participantes" prefWidth="100" />
+                        <TableColumn fx:id="colEstEvaluados" text="Evaluados" prefWidth="80" />
+                        <TableColumn fx:id="colEstPendientes" text="Pendientes" prefWidth="80" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

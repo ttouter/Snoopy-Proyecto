@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="1024" prefHeight="768"
+            style="-fx-background: transparent; -fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/19"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.concursorobotica.CoachController">
+    <content>
+        <VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: linear-gradient(to bottom, #52C5CB, #5852CB);">
+            <padding>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+            </padding>
+
+            <children>
+                <VBox alignment="CENTER" spacing="10.0">
+                    <ImageView fitHeight="100" fitWidth="100" preserveRatio="true">
+                        <image>
+                            <Image url="@ROBOTICA VEX.png" />
+                        </image>
+                    </ImageView>
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0"
+                          style="-fx-font-size: 28; -fx-font-weight: bold; -fx-fill: #FFFFFF;"
+                          text="PANEL DE COACH" />
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="25.0"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 5);"
+                      maxWidth="900">
+                    <padding>
+                        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+                    </padding>
+
+                    <children>
+                        <VBox alignment="CENTER_LEFT" spacing="15.0">
+                            <Label text="1. REGISTRAR NUEVO EQUIPO"
+                                   style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 18;" />
+
+                            <GridPane hgap="20" vgap="15">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
+                                </columnConstraints>
+
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label text="Evento" style="-fx-text-fill: #5289CB; -fx-font-weight: bold;" />
+                                    <ComboBox fx:id="eventoComboBox" maxWidth="Infinity" promptText="Seleccione el evento" />
+                                </VBox>
+
+                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label text="Categoría" style="-fx-text-fill: #5289CB; -fx-font-weight: bold;" />
+                                    <ComboBox fx:id="categoriaComboBox" maxWidth="Infinity" promptText="Seleccione la categoría" />
+                                </VBox>
+
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Label text="Nombre del Equipo *" style="-fx-text-fill: #5289CB; -fx-font-weight: bold;" />
+                                    <TextField fx:id="nombreEquipoField" promptText="Ingrese nombre del equipo" />
+                                </VBox>
+
+                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <Label text="Nombre del Proyecto *" style="-fx-text-fill: #5289CB; -fx-font-weight: bold;" />
+                                    <TextField fx:id="nombreProyectoField" promptText="Ingrese nombre del proyecto" />
+                                </VBox>
+                            </GridPane>
+
+                            <TextArea fx:id="descripcionProyectoArea" promptText="Descripción (opcional)" prefRowCount="2" wrapText="true" />
+
+                            <Button text="Registrar Equipo" onAction="#handleRegistrarEquipo"
+                                    style="-fx-background-color: linear-gradient(to right, #5289CB, #5852CB); -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-weight: bold;"
+                                    maxWidth="Infinity"/>
+                        </VBox>
+
+                        <Separator />
+
+                        <VBox alignment="CENTER_LEFT" spacing="15.0">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="2. GESTIÓN DE INTEGRANTES" style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 18;" />
+                                <Label text="(DEL EQUIPO SELECCIONADO)" style="-fx-text-fill: #e74c3c; -fx-font-weight: bold; -fx-font-size: 12;" />
+                            </HBox>
+
+                            <Label text="ℹ️ Nota: Para agregar integrantes a un equipo ya existente, selecciónalo en la sección de 'MIS EQUIPOS' (abajo)."
+                                   style="-fx-text-fill: #7f8c8d; -fx-font-style: italic; -fx-font-size: 13;" wrapText="true"/>
+
+                            <GridPane hgap="15" vgap="10">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="40" />
+                                    <ColumnConstraints percentWidth="20" />
+                                    <ColumnConstraints percentWidth="20" />
+                                    <ColumnConstraints percentWidth="20" />
+                                </columnConstraints>
+
+                                <Label text="Nombre *" style="-fx-text-fill: #7f8c8d; -fx-font-weight: bold;" GridPane.columnIndex="0" />
+                                <Label text="Edad *" style="-fx-text-fill: #7f8c8d; -fx-font-weight: bold;" GridPane.columnIndex="1" />
+                                <Label text="Grado *" style="-fx-text-fill: #7f8c8d; -fx-font-weight: bold;" GridPane.columnIndex="2" />
+
+                                <TextField fx:id="nombreIntegranteField" promptText="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                <TextField fx:id="edadIntegranteField" promptText="Edad" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                                <TextField fx:id="gradoIntegranteField" promptText="Grado" GridPane.rowIndex="1" GridPane.columnIndex="2" />
+
+                                <Button fx:id="btnAgregar" text="Agregar" onAction="#handleAgregarIntegrante"
+                                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8; -fx-font-weight: bold;"
+                                        maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="3" />
+                            </GridPane>
+
+                            <VBox spacing="10">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Label text="Integrantes registrados:" style="-fx-text-fill: #5289CB; -fx-font-weight: bold;" />
+                                    <Label fx:id="contadorIntegrantesLabel" text="0/3"
+                                           style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-background-color: #ecf0f1; -fx-padding: 3 10; -fx-background-radius: 10;" />
+                                </HBox>
+                                <ListView fx:id="integrantesListView" prefHeight="100"
+                                          style="-fx-border-color: #52C5CB; -fx-border-radius: 8; -fx-border-width: 1.5;" />
+                            </VBox>
+                        </VBox>
+
+                        <VBox spacing="5" alignment="CENTER">
+                            <Label fx:id="mensajeLabel" wrapText="true" prefHeight="30"
+                                   style="-fx-font-weight: bold; -fx-font-size: 13; -fx-padding: 5; -fx-alignment: center;" />
+                        </VBox>
+
+                        <HBox spacing="20.0" alignment="CENTER">
+                            <Button text="Limpiar Formulario" onAction="#handleNuevoRegistro"
+                                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 14; -fx-pref-width: 180;" />
+
+                            <Button fx:id="btnVolverInicio" text="Cerrar Sesión" onAction="#handleVolverInicio"
+                                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 14; -fx-pref-width: 180;" />
+                        </HBox>
+
+                        <Separator />
+
+                        <VBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #f8f9fa; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label text="3. MIS EQUIPOS REGISTRADOS"
+                                   style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 18;" />
+                            <Label text="Selecciona el botón 'Gestionar' en una tarjeta para editar sus integrantes arriba."
+                                   style="-fx-text-fill: #7f8c8d; -fx-font-size: 13;" />
+
+                            <FlowPane fx:id="contenedorEquipos" hgap="20" vgap="20" style="-fx-padding: 10;" alignment="CENTER"/>
+                        </VBox>
+
+                    </children>
+                </VBox>
+                <Region prefHeight="30" />
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

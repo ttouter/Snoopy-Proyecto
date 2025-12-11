@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Ajuste de ventana: 1024x768 y fitToHeight -->
+<ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="1024" prefHeight="768"
+            style="-fx-background: transparent; -fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/19"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.concursorobotica.AdminDashboardController">
+    <content>
+        <VBox alignment="CENTER" spacing="25.0" style="-fx-background-color: linear-gradient(to bottom, #52C5CB, #5852CB);">
+            <padding>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+            </padding>
+
+            <children>
+                <!-- Título -->
+                <VBox alignment="CENTER" spacing="10.0">
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0"
+                          style="-fx-font-size: 32; -fx-font-weight: bold; -fx-fill: #FFFFFF;"
+                          text="PANEL DE ADMINISTRACIÓN" />
+                    <Label fx:id="welcomeLabel"
+                           style="-fx-font-size: 18; -fx-text-fill: #FFFFFF;" />
+                </VBox>
+
+                <!-- Panel principal (Ancho aumentado a 600) -->
+                <VBox alignment="CENTER" spacing="25.0"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 5);"
+                      maxWidth="600">
+                    <padding>
+                        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+                    </padding>
+
+                    <children>
+                        <!-- Opciones principales -->
+                        <VBox alignment="CENTER" spacing="20.0">
+                            <Label text="OPCIONES PRINCIPALES"
+                                   style="-fx-text-fill: #5289CB; -fx-font-weight: bold; -fx-font-size: 18;" />
+
+                            <Button fx:id="btnGestionEventos" text=" GESTIÓN DE EVENTOS"
+                                    onAction="#handleGestionEventos"
+                                    style="-fx-background-color: linear-gradient(to right, #5289CB, #5852CB);
+                                           -fx-text-fill: white; -fx-background-radius: 10;
+                                           -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;
+                                           -fx-pref-width: 450; -fx-pref-height: 55;" />
+
+                            <Button fx:id="btnReportes" text=" REPORTES DEL SISTEMA"
+                                    onAction="#handleReportes"
+                                    style="-fx-background-color: linear-gradient(to right, #5289CB, #5852CB);
+                                           -fx-text-fill: white; -fx-background-radius: 10;
+                                           -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;
+                                           -fx-pref-width: 450; -fx-pref-height: 55;" />
+                        </VBox>
+
+                        <Separator prefWidth="450"/>
+
+                        <!-- Botón cerrar sesión -->
+                        <Button fx:id="btnCerrarSesion" text=" CERRAR SESIÓN"
+                                onAction="#handleCerrarSesion"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                       -fx-background-radius: 10; -fx-font-weight: bold; -fx-cursor: hand;
+                                       -fx-font-size: 14; -fx-pref-width: 250; -fx-pref-height: 45;" />
+                    </children>
+                </VBox>
+
+                <!-- Información del sistema (Ancho aumentado a 600) -->
+                <VBox alignment="CENTER_LEFT" spacing="10.0"
+                      style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10; -fx-padding: 25;"
+                      maxWidth="600">
+                    <children>
+                        <Label text="Funcionalidades del Administrador:"
+                               style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 15;" />
+                        <VBox spacing="8.0">
+                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                <Label text="•" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14;" />
+                                <Label text="Crear y eliminar eventos" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13;" />
+                            </HBox>
+                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                <Label text="•" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14;" />
+                                <Label text="Validación de eventos duplicados" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13;" />
+                            </HBox>
+                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                <Label text="•" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14;" />
+                                <Label text="Asignación de jueces a eventos" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13;" />
+                            </HBox>
+                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                <Label text="•" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14;" />
+                                <Label text="Gestión completa del sistema" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13;" />
+                            </HBox>
+                        </VBox>
+                    </children>
+                </VBox>
+
+                <Region prefHeight="30" />
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<!-- Ventana 1024x768 con fitToHeight -->
+<ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="1024" prefHeight="768"
+            style="-fx-background: transparent; -fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.concursorobotica.SeleccionarCategoriaController">
+    <content>
+        <VBox spacing="0" style="-fx-background-color: linear-gradient(to bottom, #52C5CB, #5852CB);">
+
+            <!-- Header -->
+            <HBox style="-fx-background-color: rgba(255,255,255,0.1); -fx-padding: 20;" alignment="CENTER_LEFT">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="🏆" style="-fx-font-size: 32;" />
+                    <VBox spacing="3">
+                        <Label text="SELECCIONAR CATEGORÍA" style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;" />
+                        <Label text="Elige la categoría educativa del proyecto a evaluar" style="-fx-text-fill: #E0E0E0; -fx-font-size: 16;" />
+                    </VBox>
+                </HBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="← Volver al Dashboard" onAction="#handleVolverAlDashboard"
+                        style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14; -fx-underline: true; -fx-cursor: hand;" />
+            </HBox>
+
+            <!-- Contenido Principal -->
+            <VBox spacing="40" style="-fx-padding: 50;" alignment="CENTER" VBox.vgrow="ALWAYS">
+
+                <!-- Instrucciones -->
+                <VBox spacing="15" alignment="CENTER" style="-fx-padding: 0 0 20 0;">
+                    <Label text="Selecciona la categoría educativa del proyecto:" style="-fx-text-fill: white; -fx-font-size: 26; -fx-font-weight: bold;" />
+                    <Label text="Cada categoría tiene criterios de evaluación específicos según el nivel educativo"
+                           style="-fx-text-fill: #E0E0E0; -fx-font-size: 18; -fx-text-alignment: center; -fx-wrap-text: true;" />
+                </VBox>
+
+                <!-- Tarjetas de Categorías -->
+                <GridPane hgap="30" vgap="30" alignment="CENTER" style="-fx-padding: 20;">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50" />
+                    </columnConstraints>
+
+                    <!-- Primaria -->
+                    <VBox alignment="CENTER" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 20; -fx-padding: 40; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0, 0, 5);"
+                          GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="🎒" style="-fx-font-size: 60;" />
+                        <Label text="PRIMARIA" style="-fx-text-fill: #5289CB; -fx-font-size: 28; -fx-font-weight: bold; -fx-padding: 15 0 8 0;" />
+                        <Label text="Nivel Básico" style="-fx-text-fill: #7f8c8d; -fx-font-size: 18;" />
+                        <Label text="Criterios fundamentales de robótica" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14; -fx-padding: 10 0; -fx-text-alignment: center;" />
+                        <Button fx:id="btnPrimaria" text="✅ Seleccionar" onAction="#handleSeleccionarPrimaria"
+                                style="-fx-background-color: #52C5CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 40; -fx-font-size: 16; -fx-cursor: hand;" />
+                    </VBox>
+
+                    <!-- Secundaria -->
+                    <VBox alignment="CENTER" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 20; -fx-padding: 40; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0, 0, 5);"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="📚" style="-fx-font-size: 60;" />
+                        <Label text="SECUNDARIA" style="-fx-text-fill: #5289CB; -fx-font-size: 28; -fx-font-weight: bold; -fx-padding: 15 0 8 0;" />
+                        <Label text="Nivel Intermedio" style="-fx-text-fill: #7f8c8d; -fx-font-size: 18;" />
+                        <Label text="Criterios intermedios con programación básica" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14; -fx-padding: 10 0; -fx-text-alignment: center;" />
+                        <Button fx:id="btnSecundaria" text="✅ Seleccionar" onAction="#handleSeleccionarSecundaria"
+                                style="-fx-background-color: #52C5CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 40; -fx-font-size: 16; -fx-cursor: hand;" />
+                    </VBox>
+
+                    <!-- Preparatoria -->
+                    <VBox alignment="CENTER" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 20; -fx-padding: 40; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0, 0, 5);"
+                          GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="🎓" style="-fx-font-size: 60;" />
+                        <Label text="PREPARATORIA" style="-fx-text-fill: #5289CB; -fx-font-size: 28; -fx-font-weight: bold; -fx-padding: 15 0 8 0;" />
+                        <Label text="Nivel Avanzado" style="-fx-text-fill: #7f8c8d; -fx-font-size: 18;" />
+                        <Label text="Criterios avanzados con sistemas autónomos" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14; -fx-padding: 10 0; -fx-text-alignment: center;" />
+                        <Button fx:id="btnPreparatoria" text="✅ Seleccionar" onAction="#handleSeleccionarPreparatoria"
+                                style="-fx-background-color: #52C5CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 40; -fx-font-size: 16; -fx-cursor: hand;" />
+                    </VBox>
+
+                    <!-- Universidad -->
+                    <VBox alignment="CENTER" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 20; -fx-padding: 40; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0, 0, 5);"
+                          GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="🏛️" style="-fx-font-size: 60;" />
+                        <Label text="UNIVERSIDAD" style="-fx-text-fill: #5289CB; -fx-font-size: 28; -fx-font-weight: bold; -fx-padding: 15 0 8 0;" />
+                        <Label text="Nivel Experto" style="-fx-text-fill: #7f8c8d; -fx-font-size: 18;" />
+                        <Label text="Criterios expertos con ingeniería avanzada" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14; -fx-padding: 10 0; -fx-text-alignment: center;" />
+                        <Button fx:id="btnUniversidad" text="✅ Seleccionar" onAction="#handleSeleccionarUniversidad"
+                                style="-fx-background-color: #52C5CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 40; -fx-font-size: 16; -fx-cursor: hand;" />
+                    </VBox>
+                </GridPane>
+
+                <!-- Espacio adicional para scroll -->
+                <Region prefHeight="50" />
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

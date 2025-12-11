@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+
+<!-- Tamaño de ventana ajustado -->
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.concursorobotica.JuezDashboardController"
+            style="-fx-background-color: #f8f9fa;"
+            prefWidth="1024" prefHeight="768">
+
+    <!-- TOP: Header -->
+    <top>
+        <VBox style="-fx-background-color: linear-gradient(to right, #5289CB, #5852CB); -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 3);">
+            <HBox alignment="CENTER_LEFT" style="-fx-padding: 20 30 20 30;">
+                <VBox spacing="5">
+                    <Label text="PANEL DEL JUEZ" style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;" />
+                    <Label fx:id="welcomeLabel" text="Bienvenido, Juez"
+                           style="-fx-text-fill: #ecf0f1; -fx-font-size: 14;" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="Cerrar Sesión"
+                        style="-fx-background-color: #52C5CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20; -fx-cursor: hand;"
+                        onAction="#handleCerrarSesion" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER: Content -->
+    <center>
+        <HBox spacing="30" style="-fx-padding: 40;">
+            <!-- Left Sidebar - Stats -->
+            <VBox spacing="25" prefWidth="350">
+                <!-- Stats Card -->
+                <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3); -fx-padding: 25;">
+                    <Label text="ESTADÍSTICAS" style="-fx-text-fill: #5289CB; -fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 0 0 20 0;" />
+
+                    <HBox spacing="30" alignment="CENTER">
+                        <VBox alignment="CENTER" spacing="10">
+                            <StackPane>
+                                <Circle radius="35" fill="#52C5CB" />
+                                <Text text="?" fill="white" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+                            </StackPane>
+                            <Label text="Proyectos Pendientes" style="-fx-text-fill: #5289CB; -fx-font-size: 13; -fx-alignment: center; -fx-font-weight: bold;" />
+                        </VBox>
+
+                        <VBox alignment="CENTER" spacing="10">
+                            <StackPane>
+                                <Circle radius="35" fill="#5852CB" />
+                                <Text text="?" fill="white" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+                            </StackPane>
+                            <Label text="Proyectos Evaluados" style="-fx-text-fill: #5289CB; -fx-font-size: 13; -fx-alignment: center; -fx-font-weight: bold;" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Quick Actions -->
+                <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3); -fx-padding: 25;" VBox.vgrow="ALWAYS">
+                    <Label text="ACCIONES RÁPIDAS" style="-fx-text-fill: #5289CB; -fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 0 0 20 0;" />
+
+                    <VBox spacing="15">
+                        <Button text="Calificar Nuevos Proyectos"
+                                style="-fx-background-color: #52C5CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 15; -fx-font-size: 14; -fx-cursor: hand;"
+                                maxWidth="Infinity"
+                                onAction="#handleEvaluarProyectos" />
+
+                        <Button text="Ver Reportes"
+                                style="-fx-background-color: #5852CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 15; -fx-font-size: 14; -fx-cursor: hand;"
+                                maxWidth="Infinity"
+                                onAction="#handleVerReportes" />
+                    </VBox>
+                </VBox>
+            </VBox>
+
+            <!-- Right Content -->
+            <VBox spacing="25" VBox.vgrow="ALWAYS">
+                <!-- Welcome Card -->
+                <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3); -fx-padding: 30;">
+                    <VBox spacing="15" alignment="CENTER_LEFT">
+                        <HBox spacing="20" alignment="CENTER_LEFT">
+                            <StackPane>
+                                <Circle radius="25" fill="#52C5CB" />
+                                <Text text="⚖️" style="-fx-font-size: 24;" />
+                            </StackPane>
+                            <VBox spacing="5">
+                                <Label text="¡Bienvenido al Panel de Evaluación!"
+                                       style="-fx-text-fill: #5289CB; -fx-font-size: 22; -fx-font-weight: bold;" />
+                                <Label text="Sistema de Calificación de Proyectos de Robótica"
+                                       style="-fx-text-fill: #52C5CB; -fx-font-size: 16;" />
+                            </VBox>
+                        </HBox>
+
+                        <TextFlow style="-fx-padding: 15 0 0 0;">
+                            <Text text="Selecciona una opción del menú para comenzar a evaluar proyectos o ver reportes detallados de las evaluaciones realizadas."
+                                  style="-fx-fill: #5289CB; -fx-font-size: 14; -fx-line-spacing: 1.5;" />
+                        </TextFlow>
+                    </VBox>
+                </VBox>
+
+                <!-- Main Menu Grid -->
+                <GridPane hgap="25" vgap="25" VBox.vgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints percentHeight="100" />
+                    </rowConstraints>
+
+                    <!-- Proyectos Card -->
+                    <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3); -fx-padding: 30;"
+                          GridPane.columnIndex="0" alignment="CENTER">
+                        <VBox spacing="20" alignment="CENTER">
+                            <StackPane>
+                                <Circle radius="40" fill="#52C5CB" />
+                                <Text text="📋" style="-fx-font-size: 30;" />
+                            </StackPane>
+                            <Label text="PROYECTOS" style="-fx-text-fill: #5289CB; -fx-font-size: 20; -fx-font-weight: bold;" />
+                            <Label text="Evaluar y calificar proyectos participantes"
+                                   style="-fx-text-fill: #52C5CB; -fx-font-size: 14; -fx-alignment: center; -fx-wrap-text: true;" />
+                            <Button text="Gestionar Proyectos"
+                                    style="-fx-background-color: #52C5CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 20; -fx-cursor: hand;"
+                                    onAction="#handleEvaluarProyectos" />
+                        </VBox>
+                    </VBox>
+
+                    <!-- Reportes Card -->
+                    <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3); -fx-padding: 30;"
+                          GridPane.columnIndex="1" alignment="CENTER">
+                        <VBox spacing="20" alignment="CENTER">
+                            <StackPane>
+                                <Circle radius="40" fill="#5852CB" />
+                                <Text text="📊" style="-fx-font-size: 30;" />
+                            </StackPane>
+                            <Label text="REPORTES" style="-fx-text-fill: #5289CB; -fx-font-size: 20; -fx-font-weight: bold;" />
+                            <Label text="Generar reportes y análisis de evaluación"
+                                   style="-fx-text-fill: #52C5CB; -fx-font-size: 14; -fx-alignment: center; -fx-wrap-text: true;" />
+                            <Button text="Ver Reportes"
+                                    style="-fx-background-color: #5852CB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 20; -fx-cursor: hand;"
+                                    onAction="#handleVerReportes" />
+                        </VBox>
+                    </VBox>
+                </GridPane>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>
